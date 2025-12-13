@@ -6,6 +6,9 @@
   "scripts": {
     "start": "node index.js"
   },
+  "scripts": {
+  "start": "node public_html/index.js"
+}
   "dependencies": {
     "express": "^4.19.2",
     "chokidar": "^3.6.0",
