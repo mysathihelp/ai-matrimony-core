@@ -52,6 +52,16 @@ app.get("/api/profiles", (req, res) => {
 // ------------------------------
 // AI test route
 // ------------------------------
+
+app.get("/api/env-check", (req, res) => {
+  res.json({
+    PORT: process.env.PORT,
+    NODE_ENV: process.env.NODE_ENV,
+    OPENAI_KEY_PRESENT: !!process.env.OPENAI_API_KEY,
+  });
+});
+
+
 app.get("/api/ai-test", async (req, res) => {
   try {
     const client = new OpenAI({
