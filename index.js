@@ -1,26 +1,35 @@
-require("dotenv").config();
-const express = require("express");
-const fs = require("fs");
-const path = require("path");
-const OpenAI = require("openai");
-
-const app = express();
-const PORT = process.env.PORT || 3000;
+// ------------------------------
+// Load environment variables first
+// ------------------------------
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
-// Check OpenAI key status in runtime
-console.log("OPENAI_API_KEY in runtime:", process.env.OPENAI_API_KEY ? "Loaded" : "Missing");
+// ------------------------------
+// Import dependencies
+// ------------------------------
+const express = require("express");
+const fs = require("fs");
+const OpenAI = require("openai");
 
+// ------------------------------
+// Initialize app
+// ------------------------------
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Check if API key is loaded
+console.log("OPENAI_API_KEY in runtime:", process.env.OPENAI_API_KEY ? "✅ Loaded" : "❌ Missing");
+
+// ------------------------------
 // Base route
+// ------------------------------
 app.get("/", (req, res) => {
   res.json({ message: "✅ Hostinger test working fine" });
 });
 
+// ------------------------------
 // Profiles route
-const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
-
+// ------------------------------
 app.get("/api/profiles", (req, res) => {
   const dbPath = path.join(__dirname, "db", "profiles.json");
   if (!fs.existsSync(dbPath)) {
@@ -34,10 +43,14 @@ app.get("/api/profiles", (req, res) => {
   }
 });
 
+// ------------------------------
 // AI test route
+// ------------------------------
 app.get("/api/ai-test", async (req, res) => {
   try {
-    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
 
     const response = await client.chat.completions.create({
       model: "gpt-4o-mini",
@@ -58,12 +71,16 @@ app.get("/api/ai-test", async (req, res) => {
   }
 });
 
-// 404 fallback
+// ------------------------------
+// 404 handler
+// ------------------------------
 app.get("*", (req, res) => {
   res.status(404).json({ error: "Route not found", path: req.path });
 });
 
+// ------------------------------
 // Start server
+// ------------------------------
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`✅ Server is running on port ${PORT}`);
 });
