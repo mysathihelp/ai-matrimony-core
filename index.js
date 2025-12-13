@@ -6,6 +6,8 @@ const OpenAI = require("openai");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+console.log("OPENAI_API_KEY in runtime:", process.env.OPENAI_API_KEY ? "Loaded" : "Missing");
+
 // Base test route
 app.get("/", (req, res) => {
   res.json({ message: "✅ Hostinger test working fine" });
