@@ -9,6 +9,28 @@ const { saveProfileIfNotDuplicate } = require("./services/dbService");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+import express from "express";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Base test route
+app.get("/", (req, res) => {
+  res.json({
+    status: "ok",
+    message: "AI Matrimony Core – Phase 1 running successfully!"
+  });
+});
+
+// Start server
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+
 app.get("/", (req, res) => {
   res.json({ status: "ok", message: "AI Matrimony Core – Phase 1 running" });
 });
