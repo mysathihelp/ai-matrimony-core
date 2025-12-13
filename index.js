@@ -2,37 +2,22 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const chokidar = require("chokidar");
+const dotenv = require("dotenv");
 const { processFileWithOCR } = require("./services/ocrService");
 const { parseBiodataTextToProfile } = require("./services/aiParser");
 const { saveProfileIfNotDuplicate } = require("./services/dbService");
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-import express from "express";
-import dotenv from "dotenv";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Base test route
+// Test route for deployment check
 app.get("/", (req, res) => {
   res.json({
     status: "ok",
     message: "AI Matrimony Core – Phase 1 running successfully!"
   });
-});
-
-// Start server
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
-
-app.get("/", (req, res) => {
-  res.json({ status: "ok", message: "AI Matrimony Core – Phase 1 running" });
 });
 
 app.get("/api/profiles", (req, res) => {
@@ -56,6 +41,7 @@ async function handleSingleFile(filePath) {
 function startFolderWatcher() {
   const uploadsDir = path.join(__dirname, "data", "uploads");
   const processedDir = path.join(__dirname, "data", "processed");
+
   if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
   if (!fs.existsSync(processedDir)) fs.mkdirSync(processedDir, { recursive: true });
 
@@ -73,8 +59,10 @@ function startFolderWatcher() {
   });
 }
 
+// Start watching uploaded files
 startFolderWatcher();
 
-app.listen(PORT, () => {
-  console.log(`AI Matrimony Core running on port ${PORT}`);
+// Start server (Hostinger needs 0.0.0.0 binding)
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`✅ AI Matrimony Core running on port ${PORT}`);
 });
