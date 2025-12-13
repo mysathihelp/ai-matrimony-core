@@ -18,6 +18,9 @@ app.get("/", (req, res) => {
 });
 
 // Profiles route
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
+
 app.get("/api/profiles", (req, res) => {
   const dbPath = path.join(__dirname, "db", "profiles.json");
   if (!fs.existsSync(dbPath)) {
