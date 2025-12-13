@@ -6,6 +6,8 @@ const OpenAI = require("openai");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 // Check OpenAI key status in runtime
 console.log("OPENAI_API_KEY in runtime:", process.env.OPENAI_API_KEY ? "Loaded" : "Missing");
