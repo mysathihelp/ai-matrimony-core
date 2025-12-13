@@ -1,6 +1,7 @@
 {
   "name": "ai-matrimony-core",
   "version": "1.0.0",
+  "description": "AI-powered OCR and biodata parsing backend for matrimony system",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
@@ -15,16 +16,4 @@
     "crypto-js": "^4.2.0",
     "openai": "^4.58.1"
   }
-  {
-  "name": "ai-matrimony-core",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index.js"
-  },
-  "dependencies": {
-    // बाकी सर्व तसेच ठेवा
-  }
-}
-
 }
