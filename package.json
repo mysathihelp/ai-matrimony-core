@@ -2,13 +2,10 @@
   "name": "ai-matrimony-core",
   "version": "1.0.0",
   "description": "AI-powered OCR and biodata parsing backend for matrimony system",
-  "main": "index.js",
+  "main": "public_html/index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node public_html/index.js"
   },
-  "scripts": {
-  "start": "node public_html/index.js"
-}
   "dependencies": {
     "express": "^4.19.2",
     "chokidar": "^3.6.0",
