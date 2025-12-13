@@ -28,6 +28,32 @@ app.get("*", (req, res) => {
   res.status(404).json({ error: "Route not found", path: req.path });
 });
 
+const OpenAI = require("openai");
+
+app.get("/api/ai-test", async (req, res) => {
+  try {
+    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+    const response = await client.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: "AI test OK?" }],
+    });
+
+    res.json({
+      status: "success",
+      message: "✅ OpenAI API working fine",
+      reply: response.choices[0].message.content,
+    });
+  } catch (error) {
+    console.error("AI test error:", error);
+    res.status(500).json({
+      error: "OpenAI test failed",
+      details: error.message,
+    });
+  }
+});
+
+
 // Start server
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`✅ Server is running on port ${PORT}`);
